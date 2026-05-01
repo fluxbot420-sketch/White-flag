@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact &amp; Request Service — White Flag Plumbing, Heating &amp; Cooling</title>
+<meta name="description" content="Request commercial plumbing or HVAC service from White Flag. 24/7 emergency dispatch, project quotes, and preventive maintenance plans for buildings across Middle Tennessee." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span>📍 225 Molly Walton Dr, Hendersonville, TN</span>
+      <span>🕒 Mon–Fri 7:00a–6:00p · 24/7 Emergency</span>
+      <span>🛡 Licensed · Bonded · Insured</span>
+    </div>
+    <a class="topbar-emergency" href="tel:+16158144934">📞 24/7 Emergency: (615) 814-4934</a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="White Flag Plumbing, Heating &amp; Cooling" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="brand-fallback">
+        <span class="brand-mark">WF</span>
+        <span>White Flag<small>Plumbing · Heating · Cooling</small></span>
+      </span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="about.html">About</a>
+      <a href="service-areas.html">Service Areas</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="contact.html" class="nav-cta">Request Service</a>
+    </nav>
+    <img src="images/mascot.jpg" alt="" class="nav-mascot" aria-hidden="true">
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="badge">Get in Touch</div>
+    <h1>Request Service or a Quote</h1>
+    <p>Use the form below for non-emergency service requests, project bids, and maintenance plan inquiries. For emergencies, call us directly — we answer 24/7.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-form-wrap">
+        <h2>Send Us a Message</h2>
+        <form data-handler="contact" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+            </div>
+            <div class="form-group">
+              <label for="company">Company / Property</label>
+              <input type="text" id="company" name="company" placeholder="Acme Properties LLC">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" name="phone" placeholder="(615) 555-0100" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="jane@acmeproperties.com" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="service">Service Type</label>
+            <select id="service" name="service">
+              <option value="">— Select —</option>
+              <option>Emergency Service</option>
+              <option>Routine Repair</option>
+              <option>Project / Buildout Quote</option>
+              <option>Preventive Maintenance Plan</option>
+              <option>Backflow Testing</option>
+              <option>Grease Trap Service</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Situation *</label>
+            <textarea id="message" name="message" rows="5" placeholder="Describe the issue, building type, address, and how urgently you need service." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Send Request →</button>
+          <p data-status style="display:none; margin-top:1rem; color:var(--cobalt); font-weight:600;"></p>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <div class="info-card emergency-card">
+          <h3>🚨 Emergency Line</h3>
+          <p>Burst pipes, no heat in winter, compressor down — call us any hour.</p>
+          <a href="tel:+16158144934" class="btn btn-primary" style="margin-top:.75rem;">📞 (615) 814-4934</a>
+        </div>
+        <div class="info-card">
+          <h3>Office Hours</h3>
+          <table class="hours-table">
+            <tr><td>Mon – Fri</td><td>7:00 AM – 6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>By Appointment</td></tr>
+            <tr><td>Sunday</td><td>Emergency Only</td></tr>
+            <tr><td>Holidays</td><td>Emergency Only</td></tr>
+          </table>
+        </div>
+        <div class="info-card">
+          <h3>Location</h3>
+          <p>225 Molly Walton Dr, Suite E<br>Hendersonville, TN 37075</p>
+          <a href="https://maps.google.com/?q=225+Molly+Walton+Dr+Suite+E+Hendersonville+TN+37075" target="_blank" class="btn btn-outline" style="margin-top:.75rem;">Open in Maps →</a>
+        </div>
+        <div class="info-card">
+          <h3>Email</h3>
+          <p><a href="mailto:info@whiteflagphc.com">info@whiteflagphc.com</a></p>
+          <p style="margin-top:.5rem; font-size:.85rem; color:var(--steel);">We respond within one business day. For same-day needs, call.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="careers">
+  <div class="container">
+    <div class="section-header">
+      <h2>Join the Crew</h2>
+      <p>We're always looking for experienced commercial plumbers and HVAC techs who take pride in their work.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>Commercial Plumber</h3>
+        <p>Journeyman or master preferred. Must be comfortable with backflow, gas, and commercial kitchen work.</p>
+        <a href="mailto:info@whiteflagphc.com?subject=Plumber Application" class="btn btn-outline">Apply →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">❄️</div>
+        <h3>Commercial HVAC Tech</h3>
+        <p>EPA 608 required. RTU and boiler experience a plus. Clean driving record required.</p>
+        <a href="mailto:info@whiteflagphc.com?subject=HVAC Tech Application" class="btn btn-outline">Apply →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Service Coordinator</h3>
+        <p>Office-based scheduling, dispatch, and customer communication. Trades background a plus.</p>
+        <a href="mailto:info@whiteflagphc.com?subject=Coordinator Application" class="btn btn-outline">Apply →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="grid grid-4">
+      <div>
+        <div class="footer-brand-card">
+          <a href="index.html"><img src="images/logo.jpg" alt="White Flag Plumbing, Heating &amp; Cooling" class="footer-logo" onerror="this.style.display='none'"></a>
+          <p>Commercial trades you can build a relationship with. Hendersonville-based. Middle Tennessee proud.</p>
+          <img src="images/mascot.jpg" alt="" class="footer-mascot" aria-hidden="true">
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="services.html#plumbing">Commercial Plumbing</a>
+        <a href="services.html#hvac">Commercial HVAC</a>
+        <a href="commercial.html#pm">Preventive Maintenance</a>
+        <a href="commercial.html">Industries Served</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html#careers">Careers</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+16158144934">📞 (615) 814-4934</a>
+        <a href="mailto:info@whiteflagphc.com">✉ info@whiteflagphc.com</a>
+        <a href="https://maps.google.com/?q=225+Molly+Walton+Dr+Suite+E+Hendersonville+TN+37075" target="_blank">📍 225 Molly Walton Dr Ste E, Hendersonville, TN 37075</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> White Flag Plumbing, Heating &amp; Cooling, LLC. Licensed in TN.</span>
+      <span>Made for the trades. Hendersonville, TN.</span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

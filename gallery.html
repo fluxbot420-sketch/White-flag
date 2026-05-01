@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gallery — White Flag Plumbing, Heating &amp; Cooling</title>
+<meta name="description" content="Photos of commercial plumbing and HVAC work by White Flag across Middle Tennessee — restaurants, multi-family, retail, and industrial projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+.filter-btn {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--steel);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: .4rem 1.1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .2s;
+  text-transform: uppercase;
+}
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  aspect-ratio: 4/3;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+.gallery-placeholder {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: .5rem;
+  color: var(--steel);
+  font-size: .85rem;
+  background: var(--surface);
+}
+.gallery-placeholder .ph-icon {
+  font-size: 2.5rem;
+  opacity: .4;
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7,21,37,.75) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity .25s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+.gallery-caption {
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.gallery-item.hidden {
+  display: none;
+}
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.92);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox-inner {
+  position: relative;
+  max-width: 90vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+.lightbox-caption {
+  color: rgba(255,255,255,.8);
+  font-size: .9rem;
+  margin-top: .75rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  color: #fff;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  opacity: .75;
+}
+.lightbox-close:hover { opacity: 1; }
+.lightbox-prev,
+.lightbox-next {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.12);
+  border: none;
+  color: #fff;
+  font-size: 1.75rem;
+  padding: .75rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  line-height: 1;
+  transition: background .2s;
+}
+.lightbox-prev:hover,
+.lightbox-next:hover { background: rgba(255,255,255,.25); }
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="container"><div class="topbar-left"><span>&#128205; 225 Molly Walton Dr, Hendersonville, TN</span><span>&#128338; Mon&ndash;Fri 7:00a&ndash;6:00p &middot; 24/7 Emergency</span><span>&#128737; Licensed &middot; Bonded &middot; Insured</span></div><a class="topbar-emergency" href="tel:+16158144934">&#128222; 24/7 Emergency: (615) 814-4934</a></div></div>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img src="images/logo.jpg" alt="White Flag Plumbing, Heating &amp; Cooling" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="brand-fallback"><span class="brand-mark">WF</span><span>White Flag<small>Plumbing &middot; Heating &middot; Cooling</small></span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="commercial.html">Commercial</a>
+      <a href="about.html">About</a>
+      <a href="service-areas.html">Service Areas</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="nav-cta">Request Service</a>
+    </nav>
+    <img src="images/mascot.jpg" alt="" class="nav-mascot" aria-hidden="true">
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="badge">Our Work</div>
+    <h1>Commercial Jobs, Start to Finish.</h1>
+    <p>A look at the kind of commercial plumbing and HVAC work we do every day — from kitchen rough-ins and grease trap installs to rooftop unit replacements and boiler rooms.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All Work</button>
+      <button class="filter-btn" data-filter="plumbing">Plumbing</button>
+      <button class="filter-btn" data-filter="hvac">HVAC</button>
+      <button class="filter-btn" data-filter="installation">Installations</button>
+      <button class="filter-btn" data-filter="service">Service Calls</button>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item" data-category="plumbing installation" data-caption="Commercial Kitchen Rough-In" tabindex="0">
+        <img src="images/gallery-01.jpg" alt="Commercial kitchen plumbing rough-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128736;</span><span>Commercial Kitchen Rough-In</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Commercial Kitchen Rough-In</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="hvac installation" data-caption="Rooftop Unit Replacement" tabindex="0">
+        <img src="images/gallery-02.jpg" alt="Rooftop HVAC unit replacement" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#10052;</span><span>Rooftop Unit Replacement</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Rooftop Unit Replacement</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="plumbing service" data-caption="Grease Trap Installation" tabindex="0">
+        <img src="images/gallery-03.jpg" alt="Grease trap installation for restaurant" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128736;</span><span>Grease Trap Installation</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Grease Trap Installation</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="hvac service" data-caption="Commercial Boiler Service" tabindex="0">
+        <img src="images/gallery-04.jpg" alt="Commercial boiler maintenance" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128293;</span><span>Commercial Boiler Service</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Commercial Boiler Service</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="plumbing installation" data-caption="Multi-Family Water Heater Bank" tabindex="0">
+        <img src="images/gallery-05.jpg" alt="Multi-family water heater bank installation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128167;</span><span>Water Heater Bank</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Multi-Family Water Heater Bank</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="hvac installation" data-caption="Split System Installation" tabindex="0">
+        <img src="images/gallery-06.jpg" alt="Commercial split system installation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#10052;</span><span>Split System Installation</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Split System Installation</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="plumbing service" data-caption="Backflow Preventer Install" tabindex="0">
+        <img src="images/gallery-07.jpg" alt="Backflow preventer installation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128736;</span><span>Backflow Preventer Install</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Backflow Preventer Install</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="hvac service" data-caption="RTU Coil Cleaning" tabindex="0">
+        <img src="images/gallery-08.jpg" alt="RTU condenser coil cleaning" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#9876;</span><span>RTU Coil Cleaning</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">RTU Coil Cleaning</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="plumbing installation" data-caption="Underground Sewer Rough-In" tabindex="0">
+        <img src="images/gallery-09.jpg" alt="Underground sewer line rough-in" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128736;</span><span>Underground Sewer Rough-In</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Underground Sewer Rough-In</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="plumbing service" data-caption="Hydro-Jetting Kitchen Lines" tabindex="0">
+        <img src="images/gallery-10.jpg" alt="Hydro-jetting commercial kitchen drain lines" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128167;</span><span>Hydro-Jetting Kitchen Lines</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Hydro-Jetting Kitchen Lines</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="hvac installation" data-caption="Ductwork Fabrication &amp; Install" tabindex="0">
+        <img src="images/gallery-11.jpg" alt="Commercial ductwork fabrication and installation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#10052;</span><span>Ductwork Fabrication &amp; Install</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Ductwork Fabrication &amp; Install</span></div>
+      </div>
+
+      <div class="gallery-item" data-category="plumbing installation" data-caption="Gas Piping &amp; Pressure Test" tabindex="0">
+        <img src="images/gallery-12.jpg" alt="Commercial gas piping installation and pressure test" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="gallery-placeholder"><span class="ph-icon">&#128293;</span><span>Gas Piping &amp; Pressure Test</span></div>
+        <div class="gallery-overlay"><span class="gallery-caption">Gas Piping &amp; Pressure Test</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
+  <button class="lightbox-close" id="lb-close" aria-label="Close lightbox">&times;</button>
+  <button class="lightbox-prev" id="lb-prev" aria-label="Previous image">&#8249;</button>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lb-img" src="" alt="">
+    <p class="lightbox-caption" id="lb-caption"></p>
+  </div>
+  <button class="lightbox-next" id="lb-next" aria-label="Next image">&#8250;</button>
+</div>
+
+<section class="section cta-section"><div class="container"><div class="cta-box"><h2>Ready to Add Your Building to the List?</h2><p>Whether it's a quick repair or a full buildout — we'll show you the same quality on your property.</p><div class="cta-actions"><a href="contact.html" class="btn btn-primary">Request Service</a><a href="tel:+16158144934" class="btn btn-outline">&#128222; (615) 814-4934</a></div></div></div></section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="grid grid-4">
+      <div><div class="footer-brand-card">
+        <a href="index.html"><img src="images/logo.jpg" alt="White Flag Plumbing, Heating &amp; Cooling" class="footer-logo" onerror="this.style.display='none'"></a>
+        <p>Commercial trades you can build a relationship with. Hendersonville-based. Middle Tennessee proud.</p>
+        <img src="images/mascot.jpg" alt="" class="footer-mascot" aria-hidden="true">
+      </div></div>
+      <div><h4>Services</h4>
+        <a href="services.html#plumbing">Commercial Plumbing</a>
+        <a href="services.html#hvac">Commercial HVAC</a>
+        <a href="commercial.html#pm">Preventive Maintenance</a>
+        <a href="commercial.html">Industries Served</a></div>
+      <div><h4>Company</h4>
+        <a href="about.html">About Us</a><a href="service-areas.html">Service Areas</a>
+        <a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+        <a href="contact.html#careers">Careers</a></div>
+      <div><h4>Contact</h4>
+        <a href="tel:+16158144934">&#128222; (615) 814-4934</a>
+        <a href="mailto:info@whiteflagphc.com">&#9993; info@whiteflagphc.com</a>
+        <a href="https://maps.google.com/?q=225+Molly+Walton+Dr+Suite+E+Hendersonville+TN+37075" target="_blank">&#128205; 225 Molly Walton Dr Ste E, Hendersonville, TN 37075</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr">2026</span> White Flag Plumbing, Heating &amp; Cooling, LLC. Licensed in TN.</span>
+      <span>Made for the trades. Hendersonville, TN.</span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  // --- Filter ---
+  var btns = document.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('.gallery-item');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      items.forEach(function(item){
+        if(f==='all' || item.getAttribute('data-category').indexOf(f)!==-1){
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // --- Lightbox ---
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-caption');
+  var lbClose = document.getElementById('lb-close');
+  var lbPrev = document.getElementById('lb-prev');
+  var lbNext = document.getElementById('lb-next');
+  var current = 0;
+  var visibleItems = [];
+
+  function getVisible(){
+    return Array.from(items).filter(function(i){ return !i.classList.contains('hidden'); });
+  }
+
+  function openLightbox(idx){
+    visibleItems = getVisible();
+    current = idx;
+    showSlide(current);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+
+  function closeLightbox(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showSlide(idx){
+    var item = visibleItems[idx];
+    var img = item.querySelector('img');
+    var src = img ? img.src : '';
+    var cap = item.getAttribute('data-caption') || '';
+    lbImg.src = src;
+    lbImg.alt = cap;
+    lbCap.textContent = cap;
+  }
+
+  items.forEach(function(item, i){
+    item.addEventListener('click', function(){
+      visibleItems = getVisible();
+      var vi = visibleItems.indexOf(item);
+      if(vi === -1) return;
+      openLightbox(vi);
+    });
+    item.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ item.click(); }
+    });
+  });
+
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLightbox(); });
+
+  lbPrev.addEventListener('click', function(){
+    visibleItems = getVisible();
+    current = (current - 1 + visibleItems.length) % visibleItems.length;
+    showSlide(current);
+  });
+
+  lbNext.addEventListener('click', function(){
+    visibleItems = getVisible();
+    current = (current + 1) % visibleItems.length;
+    showSlide(current);
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') lbPrev.click();
+    if(e.key==='ArrowRight') lbNext.click();
+  });
+})();
+</script>
+</body></html>
